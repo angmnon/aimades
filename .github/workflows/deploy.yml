@@ -33,6 +33,12 @@ jobs:
       - name: Build with OpenNext Cloudflare
         run: npx opennextjs-cloudflare build
 
+      - name: Upload OpenNext bundle
+        uses: actions/upload-artifact@v4
+        with:/n          name: aimades-opennext
+          path: .open-next
+          retention-days: 2
+
       - name: Deploy to Cloudflare Workers
         run: npx wrangler deploy
         env:
